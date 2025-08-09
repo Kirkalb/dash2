@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EdTech Fellowship Cohort 2 – Impact Dashboard</title>
+  <link rel="stylesheet" href="assets/styles.css"/>
+  <!-- Chart.js (for charts) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- SheetJS (to read Excel in the browser) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>EDTECH FELLOWSHIP COHORT 2 IMPACT DASHBOARD</h1>
+      <p class="muted">Powered by GitHub Pages • Data loaded from Excel</p>
+    </div>
+    <div class="filters">
+      <label>
+        Month
+        <select id="filter-month">
+          <option value="">All</option>
+        </select>
+      </label>
+      <label>
+        Fellow
+        <select id="filter-fellow">
+          <option value="">All</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="home">Home</button>
+    <button class="tab" data-tab="demographics">Demographics</button>
+    <button class="tab" data-tab="gender">Gender</button>
+    <button class="tab" data-tab="refugees">Refugees</button>
+    <button class="tab" data-tab="pwds">PWDs</button>
+    <button class="tab" data-tab="revenue">Revenue</button>
+    <button class="tab" data-tab="employee">Employee</button>
+    <a class="tab ghost" href="README.md" target="_blank" rel="noopener">Docs</a>
+  </nav>
+
+  <!-- HOME -->
+  <section id="tab-home" class="tab-panel active">
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Users</div><div id="kpi-users" class="kpi-value">–</div></div>
+      <div class="kpi"><div class="kpi-label">Active Users</div><div id="kpi-active-users" class="kpi-value">–</div></div>
+      <div class="kpi"><div class="kpi-label">Learners</div><div id="kpi-learners" class="kpi-value">–</div></div>
+      <div class="kpi"><div class="kpi-label">Active Learners</div><div id="kpi-active-learners" class="kpi-value">–</div></div>
+      <div class="kpi"><div class="kpi-label">Learner (Outcomes Achieved)</div><div id="kpi-outcomes" class="kpi-value">–</div></div>
+      <div class="kpi"><div class="kpi-label">Learning Institutions</div><div id="kpi-institutions" class="kpi-value">–</div></div>
+      <div class="kpi"><div class="kpi-label">Educators Trained</div><div id="kpi-educators" class="kpi-value">–</div></div>
+      <div class="kpi"><div class="kpi-label">Partnerships</div><div id="kpi-partnerships" class="kpi-value">–</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Users vs Learners (Monthly)</div>
+      <canvas id="chart-users-learners"></canvas>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Users: Rural vs Urban (%)</div>
+        <canvas id="chart-rural-urban-users"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-title">Active Users: Rural vs Urban (%)</div>
+        <canvas id="chart-rural-urban-active-users"></canvas>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Learners: Rural vs Urban (%)</div>
+        <canvas id="chart-rural-urban-learners"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-title">Active Learners: Rural vs Urban (%)</div>
+        <canvas id="chart-rural-urban-active-learners"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMOGRAPHICS (placeholder: mirrored by Home rural/urban in this build) -->
+  <section id="tab-demographics" class="tab-panel">
+    <div class="info">
+      <p>This section mirrors the rural/urban distribution charts for Users and Learners across months. Customize if your dataset includes finer-grained regions.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Users: Rural vs Urban (%)</div>
+        <canvas id="chart-demog-users"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-title">Learners: Rural vs Urban (%)</div>
+        <canvas id="chart-demog-learners"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- GENDER -->
+  <section id="tab-gender" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Users: Male vs Female (%)</div>
+        <canvas id="chart-gender-users"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-title">Active Users: Male vs Female (%)</div>
+        <canvas id="chart-gender-active-users"></canvas>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Learners: Male vs Female (%)</div>
+        <canvas id="chart-gender-learners"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-title">Active Learners: Male vs Female (%)</div>
+        <canvas id="chart-gender-active-learners"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFUGEES -->
+  <section id="tab-refugees" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Users: Displaced vs Non-Displaced Refugees (%)</div>
+        <canvas id="chart-refugee-users"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-title">Active Users: Displaced vs Non-Displaced (%)</div>
+        <canvas id="chart-refugee-active-users"></canvas>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Learners: Displaced vs Non-Displaced (%)</div>
+        <canvas id="chart-refugee-learners"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-title">Active Learners: Displaced vs Non-Displaced (%)</div>
+        <canvas id="chart-refugee-active-learners"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- PWDS -->
+  <section id="tab-pwds" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Users: PWD vs Not PWD (%)</div>
+        <canvas id="chart-pwd-users"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-title">Active Users: PWD vs Not PWD (%)</div>
+        <canvas id="chart-pwd-active-users"></canvas>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Learners: PWD vs Not PWD (%)</div>
+        <canvas id="chart-pwd-learners"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-title">Active Learners: PWD vs Not PWD (%)</div>
+        <canvas id="chart-pwd-active-learners"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVENUE -->
+  <section id="tab-revenue" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Monthly Revenue (GHS)</div>
+        <canvas id="chart-revenue-ghs"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-title">Investment Raised ($)</div>
+        <canvas id="chart-investment"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Partnerships (Count per Month)</div>
+      <canvas id="chart-partnerships"></canvas>
+    </div>
+  </section>
+
+  <!-- EMPLOYEE -->
+  <section id="tab-employee" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">New Employees Hired</div>
+        <canvas id="chart-employees"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-title">New Women Employees Hired</div>
+        <canvas id="chart-employees-women"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>© 2025 EdTech Impact. Built for GitHub Pages.</span>
+    <span><a href="data/dataset.xlsx" download>Download data</a></span>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
